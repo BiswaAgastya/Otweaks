@@ -62,5 +62,5 @@ Take absolute control over your lock screen with direct property injections:
 ---
 
 <div align="center">
-  <b>Made with ❤️ by Mr. Exquisite</b>
+  <b>Made by Biswa Agastya</b>
 </div>
