@@ -126,7 +126,7 @@ fun SettingsContent(
 
         GlassCard {
             SettingsItem(
-                imageRes = R.drawable.exquisite_pfp,
+                imageRes = R.drawable.biswa_pfp,
                 title = "Biswa Agastya",
                 description = "Main Developer",
                 onClick = { /* Add link if provided later */ }
