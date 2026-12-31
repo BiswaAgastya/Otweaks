@@ -127,7 +127,7 @@ fun SettingsContent(
         GlassCard {
             SettingsItem(
                 imageRes = R.drawable.exquisite_pfp,
-                title = "Mr.Exquisite",
+                title = "Biswa Agastya",
                 description = "Main Developer",
                 onClick = { /* Add link if provided later */ }
             )
@@ -139,12 +139,7 @@ fun SettingsContent(
                 onClick = { /* Add link if provided later */ }
             )
             
-            SettingsItem(
-                imageRes = R.drawable.biswa_pfp,
-                title = "Biswa Agastya",
-                description = "Credit",
-                onClick = { /* Add link if provided later */ }
-            )
+           
 
             Spacer(modifier = Modifier.height(16.dp))
 
