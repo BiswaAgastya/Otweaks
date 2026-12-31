@@ -75,7 +75,7 @@ data class GlassTypography(
 data class GlassShapes(
     val small: androidx.compose.foundation.shape.RoundedCornerShape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
     val medium: androidx.compose.foundation.shape.RoundedCornerShape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
-    val large: androidx.compose.foundation.shape.RoundedCornerShape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+    val large: androidx.compose.foundation.shape.RoundedCornerShape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
     val extraLarge: androidx.compose.foundation.shape.RoundedCornerShape = androidx.compose.foundation.shape.RoundedCornerShape(32.dp),
     val pill: androidx.compose.foundation.shape.RoundedCornerShape = androidx.compose.foundation.shape.RoundedCornerShape(50)
 )
@@ -99,14 +99,14 @@ object GlassTheme {
 }
 
 private val DarkGlassColors = GlassColors(
-    background = Color(0xFF0D0E12),
-    surface = Color(0x1AFFFFFF), // 10% White
+    background = Color(0xFF050507),
+    surface = Color(0xFF17161A), // 10% White
     surfaceHighlight = Color(0x33FFFFFF), // 20% White
     surfaceVariant = Color(0x0AFFFFFF), // 4% White
-    border = Color(0x1AFFFFFF), // 10% White
+    border = Color(0x1FFFFFFF), // 10% White
     borderHighlight = Color(0x33FFFFFF), // 20% White
     textPrimary = Color(0xFFFFFFFF),
-    textSecondary = Color(0xB3FFFFFF), // 70% White
+    textSecondary = Color(0x99FFFFFF), // 70% White
     accent = Color(0xFF5C7CFA),
     accentVariant = Color(0xFF748FFC),
     error = Color(0xFFFF6B6B)
@@ -138,7 +138,7 @@ fun GlassTheme(
         "Pink" -> if (darkTheme) Pair(Color(0xFFE64980), Color(0xFFC2255C)) else Pair(Color(0xFFC2255C), Color(0xFFA61E4D))
         "Green" -> if (darkTheme) Pair(Color(0xFF40C057), Color(0xFF2B8A3E)) else Pair(Color(0xFF2B8A3E), Color(0xFF236C2F))
         "Purple" -> if (darkTheme) Pair(Color(0xFFBE4BDB), Color(0xFF862E9C)) else Pair(Color(0xFF862E9C), Color(0xFF672378))
-        "Orange" -> if (darkTheme) Pair(Color(0xFFFD7E14), Color(0xFFD9480F)) else Pair(Color(0xFFD9480F), Color(0xFFB13B0C))
+        "Orange" -> if (darkTheme) Pair(Color(0xFFFF9F0A), Color(0xFFD9480F)) else Pair(Color(0xFFD9480F), Color(0xFFB13B0C))
         "Red" -> if (darkTheme) Pair(Color(0xFFFA5252), Color(0xFFC92A2A)) else Pair(Color(0xFFC92A2A), Color(0xFFA62323))
         "Blue" -> if (darkTheme) Pair(Color(0xFF5C7CFA), Color(0xFF748FFC)) else Pair(Color(0xFF364FC7), Color(0xFF2B3A94))
         else -> if (darkTheme) Pair(Color(0xFF5C7CFA), Color(0xFF748FFC)) else Pair(Color(0xFF364FC7), Color(0xFF2B3A94))

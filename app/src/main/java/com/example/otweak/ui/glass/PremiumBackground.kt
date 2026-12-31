@@ -22,9 +22,9 @@ fun PremiumBackground(
     val isDark = backgroundColor.luminance() < 0.5f
 
     // Vibrant gradients inspired by liquid-glass aesthetics
-    val blobColor1 = if (isDark) Color(0xFF4A148C).copy(alpha = 0.5f) else Color(0xFF5C6BC0).copy(alpha = 0.6f) // Deep Purple / Soft Indigo
-    val blobColor2 = if (isDark) Color(0xFF880E4F).copy(alpha = 0.4f) else Color(0xFFF48FB1).copy(alpha = 0.6f) // Deep Pink / Soft Pink
-    val blobColor3 = if (isDark) Color(0xFF0D47A1).copy(alpha = 0.4f) else Color(0xFFFFCC80).copy(alpha = 0.5f) // Deep Blue / Soft Orange
+    val blobColor1 = if (isDark) Color.Transparent else Color(0xFF5C6BC0).copy(alpha = 0.6f) // Deep Purple / Soft Indigo
+    val blobColor2 = if (isDark) Color(0xFFFF9F0A).copy(alpha = 0.10f) else Color(0xFFF48FB1).copy(alpha = 0.6f) // Deep Pink / Soft Pink
+    val blobColor3 = if (isDark) Color(0xFFFF9F0A).copy(alpha = 0.05f) else Color(0xFFFFCC80).copy(alpha = 0.5f) // Deep Blue / Soft Orange
 
     Box(
         modifier = modifier

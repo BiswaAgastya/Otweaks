@@ -1,5 +1,6 @@
 package com.example.otweak.ui.main
 
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -55,9 +56,9 @@ fun SettingsContent(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = "Appearance",
-            style = GlassTheme.typography.title,
-            color = GlassTheme.colors.accent,
+            text = "APPEARANCE",
+            style = GlassTheme.typography.label.copy(fontSize = 13.sp),
+            color = GlassTheme.colors.textSecondary,
             modifier = Modifier.padding(horizontal = 4.dp)
         )
 
@@ -78,9 +79,9 @@ fun SettingsContent(
         }
 
         Text(
-            text = "Theme Accent",
-            style = GlassTheme.typography.title,
-            color = GlassTheme.colors.accent,
+            text = "THEME ACCENT",
+            style = GlassTheme.typography.label.copy(fontSize = 13.sp),
+            color = GlassTheme.colors.textSecondary,
             modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)
         )
         
@@ -118,9 +119,9 @@ fun SettingsContent(
         }
 
         Text(
-            text = "About",
-            style = GlassTheme.typography.title,
-            color = GlassTheme.colors.accent,
+            text = "ABOUT",
+            style = GlassTheme.typography.label.copy(fontSize = 13.sp),
+            color = GlassTheme.colors.textSecondary,
             modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)
         )
 

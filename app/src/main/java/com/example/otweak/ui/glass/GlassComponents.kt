@@ -51,20 +51,8 @@ fun GlassSurface(
         label = "holographic_phase"
     )
 
-    val holographicColors = listOf(
-        Color(0x88FF61D2), // Pink
-        Color(0x88FE9090), // Coral
-        Color(0x88FF61D2), // Pink
-        Color(0x8854D8FF), // Cyan
-        Color(0x88FF61D2)  // Pink loop
-    )
-    
-    val offset = phase * 2000f
     val holographicBrush = Brush.linearGradient(
-        colors = holographicColors,
-        start = Offset(offset, offset),
-        end = Offset(offset + 1000f, offset + 1000f),
-        tileMode = TileMode.Repeated
+        listOf(Color(0x55FFFFFF), Color(0x0FFFFFFF), Color(0x33FFFFFF))
     )
 
     Box(
@@ -416,33 +404,4 @@ fun GlassSwitch(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
-) {
-    val thumbOffset by animateFloatAsState(targetValue = if (checked) 24f else 4f, label = "switch_offset")
-    val trackColor = if (checked) GlassTheme.colors.accent.copy(alpha = 0.5f) else GlassTheme.colors.surfaceVariant
-    val thumbColor = if (checked) GlassTheme.colors.textPrimary else GlassTheme.colors.textSecondary
-
-    Box(
-        modifier = modifier
-            .width(52.dp)
-            .height(28.dp)
-            .clip(CircleShape)
-            .background(trackColor)
-            .border(1.dp, GlassTheme.colors.border, CircleShape)
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null
-            ) {
-                onCheckedChange(!checked)
-            }
-    ) {
-        Box(
-            modifier = Modifier
-                .padding(start = thumbOffset.dp)
-                .align(Alignment.CenterStart)
-                .size(20.dp)
-                .shadow(2.dp, CircleShape)
-                .clip(CircleShape)
-                .background(thumbColor)
-        )
-    }
-}
+) = liquid.LiquidSwitch(checked, onCheckedChange, modifier)

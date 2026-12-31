@@ -74,9 +74,9 @@ fun OTweakMainScreen(
         // Display Tweaks Section
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
-                text = "Display & UI",
-                style = GlassTheme.typography.title,
-                color = GlassTheme.colors.accent,
+                text = "DISPLAY & UI",
+                style = GlassTheme.typography.label.copy(fontSize = 13.sp),
+                color = GlassTheme.colors.textSecondary,
                 modifier = Modifier.padding(horizontal = 4.dp)
             )
 
@@ -121,9 +121,9 @@ fun OTweakMainScreen(
         // Lock Screen Tweaks Section
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
-                text = "Lock Screen",
-                style = GlassTheme.typography.title,
-                color = GlassTheme.colors.accent,
+                text = "LOCK SCREEN",
+                style = GlassTheme.typography.label.copy(fontSize = 13.sp),
+                color = GlassTheme.colors.textSecondary,
                 modifier = Modifier.padding(horizontal = 4.dp)
             )
 
@@ -194,9 +194,9 @@ fun OTweakMainScreen(
         // Performance Tweaks Section
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
-                text = "Performance Tweaks",
-                style = GlassTheme.typography.title,
-                color = GlassTheme.colors.accent,
+                text = "PERFORMANCE TWEAKS",
+                style = GlassTheme.typography.label.copy(fontSize = 13.sp),
+                color = GlassTheme.colors.textSecondary,
                 modifier = Modifier.padding(horizontal = 4.dp)
             )
 
@@ -245,57 +245,17 @@ fun OTweakMainScreen(
     } // closes Column
 
     // Bottom Navigation Bar
-    Box(
-        modifier = Modifier
-            .align(Alignment.BottomCenter)
-            .padding(16.dp)
-            .fillMaxWidth()
-    ) {
-        GlassSurface(
-            shape = GlassTheme.shapes.pill,
-            elevation = 16.dp,
-            modifier = Modifier.fillMaxWidth(),
-            surfaceColor = GlassTheme.colors.background.copy(alpha = 0.95f)
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                val icons = listOf(Icons.Filled.GridView, Icons.Filled.Bolt, Icons.Filled.Science, Icons.Filled.Settings)
-                tabs.forEachIndexed { index, title ->
-                    val isSelected = selectedTab == index
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(16.dp))
-                            .clickable {
-                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                                selectedTab = index
-                            }
-                            .padding(vertical = 8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Icon(
-                            imageVector = icons[index],
-                            contentDescription = title,
-                            tint = if (isSelected) GlassTheme.colors.accent else GlassTheme.colors.textSecondary,
-                            modifier = Modifier.size(24.dp)
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = title,
-                            style = GlassTheme.typography.label.copy(fontSize = 10.sp),
-                            color = if (isSelected) GlassTheme.colors.accent else GlassTheme.colors.textSecondary
-                        )
-                    }
-                }
+    Box(modifier = Modifier.align(Alignment.BottomCenter)) {
+        liquid.LiquidTabBar(
+            labels = tabs,
+            icons = listOf(Icons.Filled.GridView, Icons.Filled.Bolt, Icons.Filled.Science, Icons.Filled.Settings),
+            selected = selectedTab,
+            onSelect = {
+                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                selectedTab = it
             }
-        }
-    } // closes Box(Bottom Navigation Bar)
+        )
+    }
     } // closes root Box
 } // closes OTweakMainScreen
 
